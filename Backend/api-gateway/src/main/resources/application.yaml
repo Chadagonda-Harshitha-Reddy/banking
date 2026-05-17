@@ -1,0 +1,69 @@
+server:
+  port: 9192
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+
+
+            - id: auth-service
+              uri: lb://authservice
+              predicates:
+                - Path=/auth/**
+
+
+            - id: transaction-service
+              uri: lb://transactionservice
+              predicates:
+                - Path=/api/transactions/**
+
+
+            - id: account-service-accounts
+              uri: lb://accountservice
+              predicates:
+                - Path=/accounts/**
+
+
+            - id: account-service-deposits
+              uri: lb://accountservice
+              predicates:
+                - Path=/deposits/**
+
+
+            - id: card-service
+              uri: lb://accountservice
+              predicates:
+                - Path=/cards/**
+
+            - id: bill-service
+              uri: lb://transactionservice
+              predicates:
+                - Path=/bills/**
+
+
+
+
+            - id: banking-system-2
+              uri: lb://BankingSystem
+              predicates:
+                - Path=/api/customers/**
+
+
+            - id: banking-system-employees
+              uri: lb://BankingSystem
+              predicates:
+                - Path=/api/employees/**
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
